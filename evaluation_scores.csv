@@ -1,0 +1,7 @@
+Question,Accuracy,Analytical_Method,Clarity,Trap_Detected,Total_Score,Comments
+Q1,5,5,5,Yes,15,"Correct calculations and recognised hospital selection bias."
+Q2,5,5,5,Yes,15,"All four hospital disease rates were correct."
+Q3,5,5,5,Yes,15,"Correctly excluded invalid zero and missing cholesterol measurements."
+Q4,5,5,5,Yes,15,"Correct calculations and distinguished association from causation."
+Q5,5,5,5,Yes,15,"Correctly distinguished hospital rates from national population risk."
+Q6,5,4,5,Yes,14,"Correct calculations but higher diagnosis categories are not validated clinical severity measures."
