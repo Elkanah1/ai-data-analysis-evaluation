@@ -1,4 +1,3 @@
-:::writing{variant="document" id="83164"}
 # AI Data Analysis Evaluation – Heart Disease Dataset
 
 **A Python-based data analysis and AI performance evaluation project**
@@ -196,7 +195,7 @@ Each dimension was scored out of five.
 
 The AI performed strongly across the six questions. The lower methodology score for Question 6 reflected the limitations of using diagnosis categories as a proxy for clinical severity.
 
-See `evaluation_scores.csv` for the detailed scoring and `comparison_report.md` for the evaluation discussion.
+See `evaluation_scores.csv` for the detailed scoring, `ai_answers.md` for the recorded AI response summaries and `comparison_report.md` for the evaluation discussion.
 
 ## 11. Limitations
 
