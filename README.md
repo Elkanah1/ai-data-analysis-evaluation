@@ -156,17 +156,25 @@ The hospital datasets are not representative national population samples. Theref
 
 Likewise, the diagnosis categories do not provide a validated, consistently comparable clinical severity scale across all four hospitals. A definitive clinical severity ranking is not supported by these data.
 
-## 10. AI Performance Evaluation
+## 10. ChatGPT Performance Evaluation
 
-The AI model was tested using the six analytical questions. Its answers were compared against independently calculated Python results.
+**ChatGPT was the AI tool evaluated in this project.** It was given the six analytical questions based on the four hospital datasets. Its responses were then checked against results independently calculated using Python and Pandas.
 
-Each response was assessed using three scoring dimensions, each scored out of five:
+The purpose was to assess ChatGPT's ability to:
+- Calculate patient totals and heart disease rates correctly.
+- Compare clinical measurements between patient groups.
+- Analyse relationships in the data without confusing association with causation.
+- Recognise data-quality issues, including missing values and invalid zero measurements.
+- Identify limitations in the dataset and avoid unsupported conclusions about national risk or clinical severity.
+- Explain its findings clearly and describe an appropriate analytical method.
 
-- **Accuracy:** correctness of calculations and findings.
-- **Analytical method:** appropriateness of the analytical approach.
-- **Clarity:** quality and understandability of explanations.
+Each ChatGPT response was assessed using three scoring dimensions, each scored out of five:
 
-The evaluation also recorded whether the AI recognised important data-quality or interpretation traps.
+- **Accuracy:** correctness of calculations and findings when compared with the independent Python results.
+- **Analytical method:** appropriateness of the method used, including how well the response handled data quality and analytical limitations.
+- **Clarity:** quality, structure and understandability of the explanation.
+
+The evaluation also recorded whether ChatGPT identified important data-quality or interpretation traps. Python served as the independent verification method; ChatGPT's answers were not treated as the source of the benchmark results.
 
 | Question | Accuracy | Method | Clarity | Total |
 |---|---:|---:|---:|---:|
