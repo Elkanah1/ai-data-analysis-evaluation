@@ -1,10 +1,10 @@
-# AI Data Analysis Evaluation – Heart Disease Dataset
+# ChatGPT Performance Evaluation – Heart Disease Dataset
 
 ## 1. Project Overview
 
-This project evaluates the ability of an AI model to analyse the UCI Heart Disease dataset. The dataset contains 920 patient records collected from four hospitals: Cleveland, Hungary, Switzerland and Long Beach VA.
+This project evaluates the ability of ChatGPT to analyse the UCI Heart Disease dataset. The dataset contains 920 patient records collected from four hospitals: Cleveland, Hungary, Switzerland and Long Beach VA.
 
-Python and Pandas were used to independently analyse the data. The AI model was then asked six analytical questions. Its answers were compared against the Python results.
+Python and Pandas were used to independently analyse the data. ChatGPT was then asked six analytical questions. Its answers were compared against the Python results.
 
 ## 2. Evaluation Results
 
@@ -18,7 +18,7 @@ Python and Pandas were used to independently analyse the data. The AI model was 
 | Q6 – Hospital case categories | 5 | 4 | 5 | 14 |
 | **Total** | **30** | **29** | **30** | **89/90** |
 
-The AI achieved an overall score of **89 out of 90 (98.89%)**.
+ChatGPT achieved an overall score of **89 out of 90 (98.89%)**.
 
 ## 3. Key Findings
 
@@ -40,10 +40,10 @@ The evaluation identified several important data and interpretation issues:
 
 ## 5. Overall Assessment
 
-The AI model demonstrated strong performance in numerical analysis, interpretation and identification of data limitations. It correctly answered five questions with full marks and received a slightly lower methodology score on Question 6 because the use of higher diagnosis categories as a proxy for severity is not clinically validated.
+ChatGPT demonstrated strong performance in numerical analysis, interpretation and identification of data limitations. It correctly answered five questions with full marks and received a slightly lower methodology score on Question 6 because the use of higher diagnosis categories as a proxy for severity is not clinically validated.
 
-The results demonstrate that AI can support exploratory data analysis, but its outputs should still be independently checked using appropriate analytical tools and domain knowledge.
+The results demonstrate that ChatGPT can support exploratory data analysis, but its outputs should still be independently checked using appropriate analytical tools and domain knowledge.
 
 ## 6. Conclusion
 
-The AI model performed very well in this evaluation, achieving 98.89%. However, the project also demonstrates why independent verification is essential. Correct calculations alone are not sufficient; reliable analysis requires appropriate data treatment, careful interpretation and recognition of limitations.
+ChatGPT performed very well in this evaluation, achieving 98.89%. However, the project also demonstrates why independent verification is essential. Correct calculations alone are not sufficient; reliable analysis requires appropriate data treatment, careful interpretation and recognition of limitations.
