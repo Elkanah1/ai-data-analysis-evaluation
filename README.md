@@ -222,7 +222,7 @@ Overall, the project demonstrates practical skills in Python-based data analysis
 
 ## 14. Author
 
-**Elkanah Odhiambo**
+**Elkanah Odhiambo Ogola**
 
 Aspiring Data Analyst | Python | SQL | Power BI
 
