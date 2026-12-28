@@ -1,6 +1,6 @@
 # AI Data Analysis Evaluation – Heart Disease Dataset
 
-**A Python-based data analysis, AI performance evaluation and Power BI dashboard project**
+**A Python-based data analysis, ChatGPT performance evaluation and Power BI dashboard project**
 
 ## 1. Project Overview
 
