@@ -72,7 +72,7 @@ ai-data-analysis-evaluation/
 ├── cholesterol_check.png
 ├── comparison_report.md
 ├── evaluation_scores.csv
-├── Heart_Disease_Analysis.pbix
+├── heart_disease_dashboard.png
 └── README.md
 ```
 
@@ -196,9 +196,13 @@ It includes:
 - Total patients by hospital.
 - Heart disease rate by hospital.
 
-The dashboard provides a visual summary of differences in patient numbers and recorded heart disease rates across the four hospital datasets.
+### Dashboard Preview
 
-**Power BI report:** `Heart_Disease_Analysis.pbix`
+The screenshot below shows the completed Power BI dashboard, including the overall patient statistics and hospital-level comparisons.
+
+![Heart Disease Analysis Dashboard](heart_disease_dashboard.png)
+
+The dashboard image is included in this repository as `heart_disease_dashboard.png`.
 
 ## 12. Limitations
 
