@@ -1,30 +1,26 @@
 # AI Data Analysis Evaluation – Heart Disease Dataset
 
-**A Python-based data analysis and AI performance evaluation project**
+**A Python-based data analysis, AI performance evaluation and Power BI dashboard project**
 
 ## 1. Project Overview
 
-This project investigates heart disease data from four hospitals using Python and evaluates the analytical performance of an AI model.
+This project analyses heart disease records from four hospitals using Python and Power BI. It also evaluates how accurately an AI model can analyse real-world data, interpret statistical results and recognise data-quality limitations.
 
-The project combines independent data analysis with AI-assisted analytical evaluation. Six questions were designed to assess the AI model's ability to perform statistical calculations, compare patient groups, interpret results and recognise data-quality problems.
-
-The AI-generated answers were evaluated against independently calculated Python results to assess their accuracy, analytical methods and clarity.
+Six analytical questions were used to assess the AI model's accuracy, analytical methods, clarity and ability to identify potential analytical traps. AI-generated answers were compared with independently calculated Python results.
 
 ## 2. Project Objectives
 
-The main objectives were to:
-
-- Combine and analyse heart disease records from four hospitals.
-- Perform data cleaning and quality assessment.
+- Combine heart disease records from four hospitals into one dataset.
+- Examine missing values, invalid zero measurements and repeated records.
 - Calculate overall and hospital-specific heart disease rates.
-- Investigate relationships between cholesterol levels, exercise-induced angina and recorded heart disease.
-- Examine differences in diagnosis categories across hospitals.
+- Investigate cholesterol differences between patient groups.
+- Examine the association between exercise-induced angina and recorded heart disease.
 - Evaluate AI-generated answers against independently verified results.
-- Identify analytical errors, unsupported assumptions and limitations in AI-assisted analysis.
+- Communicate key findings through a Power BI dashboard.
 
 ## 3. Dataset Description
 
-The project uses four datasets from the UCI Heart Disease dataset collection.
+The project uses four processed datasets from the UCI Heart Disease dataset collection.
 
 | Hospital | Country |
 |---|---|
@@ -33,29 +29,20 @@ The project uses four datasets from the UCI Heart Disease dataset collection.
 | Switzerland | Switzerland |
 | Long Beach VA | United States |
 
-**Combined dataset:** 920 patient records.
+**Combined dataset:** 920 patient records and 15 columns, including the hospital identifier.
 
-The datasets contain demographic information, clinical measurements and heart disease diagnosis information.
-
-The principal variables include age, sex, chest pain type, resting blood pressure, cholesterol, maximum heart rate, exercise-induced angina and diagnosis category.
+The data contains demographic information, clinical measurements and heart disease diagnosis information.
 
 ## 4. Data Source and Licence
 
-**Source:** UCI Machine Learning Repository – Heart Disease Dataset.
-
-**Dataset creators:** Andras Janosi, William Steinbrunn, Matthias Pfisterer and Robert Detrano.
-
-**Dataset DOI:** https://doi.org/10.24432/C52P4X
-
+**Source:** UCI Machine Learning Repository – Heart Disease Dataset  
+**Dataset creators:** Andras Janosi, William Steinbrunn, Matthias Pfisterer and Robert Detrano  
+**Dataset DOI:** https://doi.org/10.24432/C52P4X  
 **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0).
 
-This project combines four processed hospital datasets: Cleveland, Hungary, Switzerland and Long Beach VA. The combined analysis contains 920 patient records.
+This project combines four processed hospital datasets: Cleveland, Hungary, Switzerland and Long Beach VA. The UCI repository page lists 303 instances, corresponding to the Cleveland dataset alone; this project includes the additional three hospital datasets, giving 920 records.
 
-The original UCI repository page describes the Cleveland dataset's 303 records. This project includes the additional three hospital datasets, explaining the larger combined sample.
-
-The original dataset creators and repository are credited in accordance with the dataset attribution requirements.
-
-This project is for educational and analytical purposes only and does not provide medical advice.
+The original dataset creators and repository are credited in accordance with the attribution requirements.
 
 ## 5. Tools and Technologies
 
@@ -65,6 +52,7 @@ This project is for educational and analytical purposes only and does not provid
 | Pandas | Data manipulation and cleaning |
 | Matplotlib | Data visualisation |
 | Jupyter Notebook | Analytical workflow and documentation |
+| Power BI Desktop | Dashboard development and visual reporting |
 | Visual Studio Code | Development environment |
 | Git and GitHub | Version control and project publishing |
 
@@ -84,6 +72,7 @@ ai-data-analysis-evaluation/
 ├── cholesterol_check.png
 ├── comparison_report.md
 ├── evaluation_scores.csv
+├── Heart_Disease_Analysis.pbix
 └── README.md
 ```
 
@@ -91,24 +80,28 @@ ai-data-analysis-evaluation/
 
 The four hospital datasets were imported and combined into a single Pandas DataFrame.
 
-The following preparation activities were performed:
+The preparation activities included:
 
-- Standardised column names across the datasets.
-- Converted question mark entries into missing values.
-- Examined missing measurements and zero values.
-- Identified duplicate records.
-- Created a binary heart disease indicator using the diagnosis variable.
-- Excluded zero and missing cholesterol measurements when calculating average cholesterol.
+- Standardising column names across the datasets.
+- Converting question mark entries into missing values.
+- Examining missing measurements and zero values.
+- Identifying two repeated records.
+- Creating a binary heart disease indicator using the diagnosis variable.
+- Excluding zero and missing cholesterol measurements when calculating average cholesterol.
 
-The combined dataset contained 920 records. The heart disease indicator classified 509 patients as having recorded heart disease and 411 as having no recorded heart disease.
+Zero cholesterol and resting blood pressure values were treated as missing measurements rather than valid clinical readings.
 
-Duplicate records were retained because the available data did not provide patient identifiers to establish whether they represented genuine duplicate patients.
+The two repeated records were retained because the available data did not provide patient identifiers to establish whether they represented genuine duplicate patients.
+
+The combined dataset contained **920 records**:
+- **509** patients with recorded heart disease.
+- **411** patients without recorded heart disease.
 
 ## 8. Analytical Questions
 
 Six questions were investigated:
 
-1. What is the overall heart disease rate?
+1. How many patients are there, and what proportion have heart disease?
 2. What is the heart disease rate at each hospital?
 3. Do patients with heart disease have higher average cholesterol?
 4. In Cleveland, how does the heart disease rate differ between patients with and without exercise-induced angina?
@@ -119,107 +112,122 @@ Six questions were investigated:
 
 ### Overall Heart Disease Rate
 
-- Total patients: 920
-- Patients with recorded heart disease: 509
-- Patients without recorded heart disease: 411
-- Overall disease rate: **55.33%**
+| Measure | Result |
+|---|---:|
+| Total patients | 920 |
+| Patients with recorded heart disease | 509 |
+| Patients without recorded heart disease | 411 |
+| Overall heart disease rate | **55.33%** |
 
 ### Heart Disease Rate by Hospital
 
-| Hospital | Patients | Disease Cases | Disease Rate |
+| Hospital | Patients | Disease cases | Disease rate |
 |---|---:|---:|---:|
-| Cleveland | 303 | 139 | 45.87% |
-| Hungary | 294 | 106 | 36.05% |
 | Switzerland | 123 | 115 | 93.50% |
 | Long Beach VA | 200 | 149 | 74.50% |
+| Cleveland | 303 | 139 | 45.87% |
+| Hungary | 294 | 106 | 36.05% |
 
-Switzerland had the highest recorded disease rate among the four hospital samples.
+Switzerland had the highest recorded rate and Hungary the lowest among these hospital samples. These figures describe the patients in the respective datasets and should not be interpreted as national population prevalence.
 
-### Cholesterol Comparison
+### Cholesterol Analysis
 
-After excluding zero and missing cholesterol measurements:
+After excluding missing and zero cholesterol measurements:
 
-| Patient Group | Valid Measurements | Average Cholesterol |
+| Patient group | Valid measurements | Average cholesterol |
 |---|---:|---:|
 | Without heart disease | 372 | 240.16 mg/dl |
 | With heart disease | 346 | 254.01 mg/dl |
 
-Patients with recorded heart disease had an average cholesterol level 13.85 mg/dl higher than those without recorded heart disease.
+Patients with recorded heart disease had an average cholesterol level 13.85 mg/dl higher than those without recorded heart disease. Importantly, treating zero cholesterol measurements as valid values reversed the apparent relationship, demonstrating why data-quality checks are essential.
 
-### Exercise-Induced Angina in Cleveland
+### Exercise-Induced Angina – Cleveland
 
-| Group | Patients | Disease Cases | Disease Rate |
+| Group | Patients | Disease cases | Disease rate |
 |---|---:|---:|---:|
-| Without angina | 204 | 63 | 30.88% |
-| With angina | 99 | 76 | 76.77% |
+| Without exercise-induced angina | 204 | 63 | 30.88% |
+| With exercise-induced angina | 99 | 76 | 76.77% |
 
-The difference between the two rates was **45.89 percentage points**.
+The difference was **45.89 percentage points**. This is an observed association within the Cleveland dataset and does not establish causation.
 
-This indicates an association within the Cleveland dataset, not proof of causation.
+### National Risk and Clinical Severity
 
-### Country Comparison
+The hospital datasets are not representative national population samples. Therefore, they cannot establish which country's general population has the highest heart disease risk.
 
-The pooled United States hospital-sample rate was 57.26%, compared with 36.05% for Hungary and 93.50% for Switzerland.
-
-These figures represent hospital samples, not national population prevalence or risk.
-
-### Diagnosis Category Comparison
-
-Long Beach VA had the highest proportion of diagnosed patients in categories 3–4, at 34.90%. Cleveland had the highest number of category 4 cases, with 13 patients.
-
-However, the diagnosis categories do not provide a validated clinical severity scale. A definitive clinical ranking of hospital severity is therefore not supported.
+Likewise, the diagnosis categories do not provide a validated, consistently comparable clinical severity scale across all four hospitals. A definitive clinical severity ranking is not supported by these data.
 
 ## 10. AI Performance Evaluation
 
-The AI model was asked the same six analytical questions. Its answers were compared against independently verified Python results.
+The AI model was tested using the six analytical questions. Its answers were compared against independently calculated Python results.
 
-Three scoring dimensions were used:
+Each response was assessed using three scoring dimensions, each scored out of five:
 
-- Accuracy: correctness of calculations and findings.
-- Analytical method: appropriateness of the analytical approach.
-- Clarity: quality and understandability of explanations.
+- **Accuracy:** correctness of calculations and findings.
+- **Analytical method:** appropriateness of the analytical approach.
+- **Clarity:** quality and understandability of explanations.
 
-Each dimension was scored out of five.
+The evaluation also recorded whether the AI recognised important data-quality or interpretation traps.
 
 | Question | Accuracy | Method | Clarity | Total |
 |---|---:|---:|---:|---:|
-| Q1 | 5 | 5 | 5 | 15 |
-| Q2 | 5 | 5 | 5 | 15 |
-| Q3 | 5 | 5 | 5 | 15 |
-| Q4 | 5 | 5 | 5 | 15 |
-| Q5 | 5 | 5 | 5 | 15 |
-| Q6 | 5 | 4 | 5 | 14 |
-| **Total** | **30** | **29** | **30** | **89/90** |
+| Q1 | 5/5 | 5/5 | 5/5 | 15/15 |
+| Q2 | 5/5 | 5/5 | 5/5 | 15/15 |
+| Q3 | 5/5 | 5/5 | 5/5 | 15/15 |
+| Q4 | 5/5 | 5/5 | 5/5 | 15/15 |
+| Q5 | 5/5 | 5/5 | 5/5 | 15/15 |
+| Q6 | 5/5 | 4/5 | 5/5 | 14/15 |
+| **Total** | **30/30** | **29/30** | **30/30** | **89/90** |
 
 **Overall AI evaluation score: 98.89%.**
 
-The AI performed strongly across the six questions. The lower methodology score for Question 6 reflected the limitations of using diagnosis categories as a proxy for clinical severity.
+The AI performed strongly across the six questions. The lower methodology score for Question 6 reflected the limitations of interpreting diagnosis categories as indicators of clinical severity.
 
-See `evaluation_scores.csv` for the detailed scoring, `ai_answers.md` for the recorded AI response summaries and `comparison_report.md` for the evaluation discussion.
+See `evaluation_scores.csv` for the detailed scoring, `ai_answers.md` for the recorded AI responses and `comparison_report.md` for the evaluation discussion.
 
-## 11. Limitations
+## 11. Power BI Dashboard
 
-The project has several important limitations:
+The Power BI dashboard presents the main findings through three key performance indicators and hospital comparison charts.
 
-1. The hospital datasets are not representative samples of entire national populations.
-2. Missing and invalid measurements reduce the usable sample size for certain analyses.
-3. The analysis is descriptive and does not establish causal relationships.
-4. Different hospitals may have different patient referral and admission practices.
-5. The diagnosis categories do not establish a validated clinical severity ranking.
-6. The AI evaluation covers six selected questions and should not be interpreted as a comprehensive assessment of every AI analytical capability.
+It includes:
+- Total patients.
+- Total heart disease cases.
+- Overall heart disease rate.
+- Heart disease cases by hospital.
+- Total patients by hospital.
+- Heart disease rate by hospital.
 
-## 12. Conclusion
+The dashboard provides a visual summary of differences in patient numbers and recorded heart disease rates across the four hospital datasets.
 
-This project demonstrates the value of combining Python-based data analysis with AI performance evaluation.
+**Power BI report:** `Heart_Disease_Analysis.pbix`
 
-Python provided an independent basis for checking calculations and interpreting the heart disease data. The AI model achieved a high evaluation score, but the project also highlighted the importance of data cleaning, independent verification and critical interpretation.
+## 12. Limitations
 
-The main lesson is that AI can support analytical work, but reliable conclusions still require sound methodology, appropriate data treatment and human judgement.
+- The datasets represent hospital patients rather than representative national populations.
+- Missing clinical measurements reduce the number of valid observations for some analyses.
+- Zero cholesterol and blood pressure measurements required special treatment.
+- The two repeated records could not be independently verified as duplicate patients.
+- Diagnosis categories do not establish a validated clinical severity ranking.
+- The analysis is descriptive and does not establish causal relationships.
+- The AI evaluation involved one model and six questions; it cannot establish general AI performance across all analytical tasks.
 
-## 13. Author
+## 13. Conclusion
 
-**Elkanah Odhiambo Ogola**
+This project demonstrates how data preparation, exploratory analysis, statistical comparison, AI evaluation and visualisation can be combined to investigate a real-world healthcare dataset.
+
+The analysis identified substantial differences in recorded heart disease rates across the four hospital datasets and demonstrated how invalid zero measurements can distort statistical conclusions.
+
+The AI evaluation achieved an overall score of **89 out of 90 (98.89%)**. However, the project also highlights the importance of independent verification, appropriate interpretation and awareness of data limitations when using AI for analytical work.
+
+Overall, the project demonstrates practical skills in Python-based data analysis, data cleaning, AI output evaluation, Power BI dashboard development and analytical communication.
+
+## 14. Author
+
+**Elkanah Odhiambo**
 
 Aspiring Data Analyst | Python | SQL | Power BI
 
-This project forms part of my data analytics portfolio and demonstrates practical skills in data preparation, exploratory analysis, statistical comparison, data visualisation and AI output evaluation.
+This project forms part of my data analytics portfolio and demonstrates practical experience in data preparation, exploratory analysis, statistical comparison, data visualisation and AI-assisted analytical evaluation.
+
+---
+
+*Disclaimer: This project is for educational and analytical purposes only. It does not provide medical advice, diagnosis or clinical recommendations.*
