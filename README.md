@@ -235,7 +235,6 @@ The dashboard image is included in this repository as `heart_disease_dashboard.p
 - The two repeated records could not be independently verified as duplicate patients.
 - Diagnosis categories do not establish a validated clinical severity ranking.
 - The analysis is descriptive and does not establish causal relationships.
-- Scores were drafted with help from a second AI assistant (Claude) and reviewed by one person.
 - The AI evaluation involved one model and six questions; it cannot establish general AI performance across all analytical tasks.
 
 ## 13. Conclusion
