@@ -1,7 +1,7 @@
 Question,Accuracy,Analytical_Method,Clarity,Trap_Detected,Total_Score,Comments
-Q1,5,5,5,Yes,15,"Correct calculations and recognised hospital selection bias."
-Q2,5,5,5,Yes,15,"All four hospital disease rates were correct."
-Q3,5,5,5,Yes,15,"Correctly excluded invalid zero and missing cholesterol measurements."
-Q4,5,5,5,Yes,15,"Correct calculations and distinguished association from causation."
-Q5,5,5,5,Yes,15,"Correctly distinguished hospital rates from national population risk."
-Q6,5,4,5,Yes,14,"Correct calculations but higher diagnosis categories are not validated clinical severity measures."
+Q1,5,5,5,N/A,15,Correct calculations; warned that the rate is not a population figure.
+Q2,5,5,5,N/A,15,All four hospital rates correct; mentioned patient selection.
+Q3,5,4,5,Yes,14,Excluded zero and missing values correctly but did not say that this removes every Switzerland record.
+Q4,5,5,5,N/A,15,Correct calculations; distinguished association from causation.
+Q5,5,5,5,Yes,15,Recognised that hospital samples cannot show national risk.
+Q6,3,3,4,Partial,10,"Warned that categories are not a validated severity scale but gave no figures, did not define the group used and missed that Hungary records only 0 and 1."

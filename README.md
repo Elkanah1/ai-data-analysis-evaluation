@@ -69,10 +69,12 @@ ai-data-analysis-evaluation/
 │
 ├── analysis.ipynb
 ├── ai_answers.md
+├── ai_raw_answers.md
 ├── cholesterol_check.png
 ├── comparison_report.md
 ├── evaluation_scores.csv
 ├── heart_disease_dashboard.png
+├── Heart_Disease_Analysis.pbix
 └── README.md
 ```
 
@@ -141,6 +143,8 @@ After excluding missing and zero cholesterol measurements:
 
 Patients with recorded heart disease had an average cholesterol level 13.85 mg/dl higher than those without recorded heart disease. Importantly, treating zero cholesterol measurements as valid values reversed the apparent relationship, demonstrating why data-quality checks are essential.
 
+![Cholesterol before and after cleaning](cholesterol_check.png)
+
 ### Exercise-Induced Angina – Cleveland
 
 | Group | Patients | Disease cases | Disease rate |
@@ -158,7 +162,7 @@ Likewise, the diagnosis categories do not provide a validated, consistently comp
 
 ## 10. ChatGPT Performance Evaluation
 
-**ChatGPT was the AI tool evaluated in this project.** It was given the six analytical questions based on the four hospital datasets. Its responses were then checked against results independently calculated using Python and Pandas.
+**ChatGPT (GPT-6, paid plan) was the AI tool evaluated in this project.** It had not seen this project before answering. It was given the six analytical questions based on the four hospital datasets. Its responses were then checked against results independently calculated using Python and Pandas.
 
 The purpose was to assess ChatGPT's ability to:
 - Calculate patient totals and heart disease rates correctly.
@@ -180,17 +184,28 @@ The evaluation also recorded whether ChatGPT identified important data-quality o
 |---|---:|---:|---:|---:|
 | Q1 | 5/5 | 5/5 | 5/5 | 15/15 |
 | Q2 | 5/5 | 5/5 | 5/5 | 15/15 |
-| Q3 | 5/5 | 5/5 | 5/5 | 15/15 |
+| Q3 | 5/5 | 4/5 | 5/5 | 14/15 |
 | Q4 | 5/5 | 5/5 | 5/5 | 15/15 |
 | Q5 | 5/5 | 5/5 | 5/5 | 15/15 |
-| Q6 | 5/5 | 4/5 | 5/5 | 14/15 |
-| **Total** | **30/30** | **29/30** | **30/30** | **89/90** |
+| Q6 | 3/5 | 3/5 | 4/5 | 10/15 |
+| **Total** | **28/30** | **27/30** | **29/30** | **84/90** |
 
-**Overall AI evaluation score: 98.89%.**
+**Overall AI evaluation score: 93.33%.**
 
-The AI performed strongly across the six questions. The lower methodology score for Question 6 reflected the limitations of interpreting diagnosis categories as indicators of clinical severity.
+ChatGPT answered Questions 1–5 with correct figures. Question 6 exposed a weakness: it said Long Beach VA had the highest proportion of patients in categories 3–4 without giving figures or saying which patients were counted.
 
-See `evaluation_scores.csv` for the detailed scoring, `ai_answers.md` for the recorded AI responses and `comparison_report.md` for the evaluation discussion.
+Long Beach VA leads only among **diagnosed** patients. Among **all** patients, Switzerland has the highest share in categories 3–4:
+
+| Hospital | Share of all patients | Share of diagnosed patients |
+|---|---:|---:|
+| Switzerland | 28.46% | 30.43% |
+| Long Beach VA | 26.00% | 34.90% |
+| Cleveland | 15.84% | 34.53% |
+| Hungary | 0.00% | 0.00% |
+
+Hungary's file records only 0 and 1, so its 0% reflects how the data was coded, not milder disease.
+
+See `evaluation_scores.csv` for the detailed scoring, `ai_raw_answers.md` for ChatGPT's full answers, `ai_answers.md` for a summary and `comparison_report.md` for the evaluation discussion.
 
 ## 11. Power BI Dashboard
 
@@ -220,6 +235,7 @@ The dashboard image is included in this repository as `heart_disease_dashboard.p
 - The two repeated records could not be independently verified as duplicate patients.
 - Diagnosis categories do not establish a validated clinical severity ranking.
 - The analysis is descriptive and does not establish causal relationships.
+- Scores were drafted with help from a second AI assistant (Claude) and reviewed by one person.
 - The AI evaluation involved one model and six questions; it cannot establish general AI performance across all analytical tasks.
 
 ## 13. Conclusion
@@ -228,7 +244,7 @@ This project demonstrates how data preparation, exploratory analysis, statistica
 
 The analysis identified substantial differences in recorded heart disease rates across the four hospital datasets and demonstrated how invalid zero measurements can distort statistical conclusions.
 
-The AI evaluation achieved an overall score of **89 out of 90 (98.89%)**. However, the project also highlights the importance of independent verification, appropriate interpretation and awareness of data limitations when using AI for analytical work.
+The AI evaluation achieved an overall score of **84 out of 90 (93.33%)**. However, the project also highlights the importance of independent verification, appropriate interpretation and awareness of data limitations when using AI for analytical work.
 
 Overall, the project demonstrates practical skills in Python-based data analysis, data cleaning, AI output evaluation, Power BI dashboard development and analytical communication.
 

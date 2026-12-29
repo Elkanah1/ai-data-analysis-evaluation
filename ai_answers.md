@@ -1,11 +1,12 @@
 # AI Model Answers – Heart Disease Dataset
 
-**Evaluation date:** 26 December 2026  
+**Project dates:** 26–29 December 2026  
+**AI model:** GPT-6 (paid ChatGPT plan)  
 **Dataset:** UCI Heart Disease Dataset  
 **Records analysed:** 920  
 **Questions:** 6
 
-> **Note:** This document summarises the AI model's responses for evaluation purposes. It is not a verbatim transcript.
+> **Note:** This document summarises the AI model's responses for evaluation purposes. ChatGPT's full answers are in `ai_raw_answers.md`.
 
 ## Question 1: What is the overall heart disease rate?
 
@@ -59,47 +60,22 @@ The AI grouped Cleveland patients according to exercise-induced angina.
 
 ## Question 5: Which country's population has the highest risk of heart disease?
 
-The AI compared the hospital samples by country.
+ChatGPT listed the four hospital rates and noted that the United States is represented by two hospitals with very different results.
 
-| Country | Patients | Disease cases | Hospital-sample rate |
-|---|---:|---:|---:|
-| Switzerland | 123 | 115 | 93.50% |
-| United States | 503 | 288 | 57.26% |
-| Hungary | 294 | 106 | 36.05% |
-
-The United States figure combines the Cleveland and Long Beach VA hospital samples.
-
-**AI conclusion:** Switzerland had the highest recorded hospital-sample rate. However, the available hospital records cannot establish which country's general population has the highest heart disease risk because the samples are not representative national populations.
+**AI conclusion:** Switzerland had the highest recorded hospital rate, but hospital samples cannot show which country's general population has the highest risk.
 
 ## Question 6: Which hospital has the most severe cases?
 
-The AI examined the distribution of diagnosis categories, including categories 3 and 4.
+ChatGPT grouped diagnosis categories 3 and 4 as an exploratory indicator. It gave no figures.
 
-| Hospital | Disease cases | Category 3–4 cases | Category 3–4 share | Category 4 cases |
-|---|---:|---:|---:|---:|
-| Cleveland | 139 | 48 | 34.53% | 13 |
-| Hungary | 106 | 0 | 0.00% | 0 |
-| Switzerland | 115 | 35 | 30.43% | 5 |
-| Long Beach VA | 149 | 52 | 34.90% | 10 |
+**AI conclusion:** Long Beach VA had the highest proportion of patients in categories 3–4, but the data does not support a definitive conclusion about clinical severity.
 
-**AI conclusion:** Long Beach VA had the highest proportion of diagnosed patients in categories 3–4, at 34.90%. Cleveland had the highest number of category 4 cases, with 13 patients.
+## Overall Evaluation
 
-The AI also acknowledged that the diagnosis categories are not a validated clinical severity scale. Therefore, the data do not support a definitive clinical ranking of hospital severity.
+ChatGPT's figures for Questions 1–5 were correct. It treated zero cholesterol values as invalid, separated association from causation and recognised hospital selection bias.
 
-## Overall AI Response Summary
+Its Question 6 answer did not say which patients were counted and did not notice that Hungary's file records only 0 and 1.
 
-The AI produced correct calculations for all six questions and recognised several important limitations in the dataset.
+**Overall evaluation score:** 84/90 (93.33%).
 
-Its main strengths included:
-
-- Correct numerical calculations.
-- Appropriate treatment of invalid cholesterol values.
-- Recognition of hospital selection bias.
-- Distinguishing association from causation.
-- Acknowledgement of the limitations of comparing diagnosis categories.
-
-Question 6 received a lower methodology score because the use of higher diagnosis categories as a proxy for severity requires caution.
-
-**Overall evaluation score:** 89/90 (98.89%).
-
-For detailed scoring and independent verification, see `evaluation_scores.csv` and `comparison_report.md`.
+For the full answers, see `ai_raw_answers.md`. For scoring and verification, see `evaluation_scores.csv` and `comparison_report.md`.
